@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Developer Portfolio & Tic-Tac-Toe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================================== */
+        /* === PORTFOLIO BASE STYLES === */
+        /* ==================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            margin-bottom: 0.5em;
+        }
+
+        .section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Utility */
+        .btn-primary {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        /* Header */
+        .header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: #007bff;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 5%;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            font-weight: 800;
+        }
+
+        /* Sections and Layout */
+        .about-me h2, .skills h2, .projects h2, .contact h2, .tic-tac-toe h2 {
+            text-align: center;
+            font-size: 2.5em;
+            color: #007bff;
+            margin-bottom: 40px;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 40px;
+            text-align: left;
+        }
+
+        .bio, .experience {
+            flex: 1;
+        }
+
+        .experience ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .experience li {
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 3px solid #007bff;
+        }
+
+        .skills {
+            background-color: #e9ecef;
+        }
+
+        .skills-grid, .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card, .project-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Contact Form */
+        .contact {
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: grid;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+        }
+
+        /* Media Queries (Portfolio Responsiveness) */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; }
+            .nav-links { margin-top: 10px; justify-content: center; }
+            .nav-links li { margin: 0 10px; }
+            .hero { height: auto; }
+            .about-content { flex-direction: column; }
+        }
+
+        /* ==================================== */
+        /* === TIC-TAC-TOE GAME STYLES === */
+        /* ==================================== */
+
+        .tic-tac-toe {
+            background-color: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .game--container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .game--title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .game--grid {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 5px;
+            margin: 20px auto;
+            width: 310px; 
+            border: 2px solid #555;
+        }
+
+        .cell {
+            background-color: #eee;
+            border: 2px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            line-height: 1; 
+        }
+
+        .cell:hover {
+            background-color: #ddd;
+        }
+
+        .cell.X {
+            color: #FF6347; /* Tomato Red */
+        }
+
+        .cell.O {
+            color: #4682B4; /* Steel Blue */
+        }
+
+        .game--status {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .game--status .current-player.X {
+            color: #FF6347; 
+        }
+        .game--status .current-player.O {
+            color: #4682B4; 
+        }
+
+        #game--restart {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+            margin-top: 20px;
+        }
+
+        #game--restart:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="#home" class="logo">MyPortfolio</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#tic-tac-toe">Tic-Tac-Toe</a></li> 
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <img src="placeholder.jpg" alt="Professional Photo" class="profile-photo"> 
+            <h1>Hi, I'm **Anjan Kumar Reddy**</h1>
+            <h2>A Passionate Web Developer</h2>
+            <p class="summary">Building attractive and functional digital experiences. Let's create something great together.</p>
+            <a href="#contact" class="btn-primary">Get in Touch</a>
+        </div>
+    </section>
+
+    <section id="about" class="section about-me">
+        <h2>🧑‍💻 About Me</h2>
+        <div class="about-content">
+            <div class="bio">
+                <h3>Detailed Background</h3>
+                <p>I am a dedicated front-end developer with [X] years of experience transforming complex concepts into clean, intuitive, and visually appealing web designs. My passion lies in creating responsive, accessible, and high-performance user interfaces.</p>
+                <p>I hold a **[Degree Name]** in **[Major]** from **[University Name]**, where I developed a strong foundation in computer science principles and software development methodologies.</p>
+            </div>
+            <div class="experience">
+                <h3>Professional Experience</h3>
+                <ul>
+                    <li>
+                        <h4>Front-End Developer at Tech Solutions Co. (2022 - Present)</h4>
+                        <p>Developed and maintained customer-facing features using React and Redux, resulting in a 20% increase in user engagement.</p>
+                    </li>
+                    <li>
+                        <h4>Junior Web Intern at Startup XYZ (2020 - 2021)</h4>
+                        <p>Assisted senior developers with HTML5 and CSS3 implementation for client websites, improving page load speed by 15%.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section skills">
+        <h2>🛠️ Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Frontend</h3>
+                <p>HTML5, CSS3, JavaScript (ES6+), React, Vue.js, jQuery, Responsive Design</p>
+            </div>
+            <div class="skill-card">
+                <h3>Backend</h3>
+                <p>Node.js, Express, Python (Flask/Django), REST APIs, SQL/NoSQL</p>
+            </div>
+            <div class="skill-card">
+                <h3>Tools & Others</h3>
+                <p>Git, GitHub, VS Code, npm/Yarn, Webpack, Figma, Agile/Scrum</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="projects" class="section projects">
+        <h2>📂 Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://via.placeholder.com/300x150?text=Project+1+Image" alt="Project 1">
+                <h3>E-commerce Redesign</h3>
+                <p>A full-stack e-commerce site built with React and Node.js. Features user authentication and payment integration.</p>
+                <a href="#" target="_blank" class="project-link">View Live</a> | <a href="#" target="_blank" class="project-link">Code</a>
+            </div>
+            <div class="project-card">
+                <img src="https://via.placeholder.com/300x150?text=Project+2+Image" alt="Project 2">
+                <h3>Weather Dashboard App</h3>
+                <p>A responsive application that fetches real-time weather data using a public API and displays it beautifully.</p>
+                <a href="#" target="_blank" class="project-link">View Live</a> | <a href="#" target="_blank" class="project-link">Code</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tic-tac-toe" class="section tic-tac-toe">
+        <h2>🎮 Tic-Tac-Toe Game</h2>
+        <div class="game--container">
+            <h1 class="game--title">Tic-Tac-Toe Game</h1>
+            
+            <div class="game--status"></div> 
+            <div class="game--grid">
+                <div data-cell-index="0" class="cell"></div>
+                <div data-cell-index="1" class="cell"></div>
+                <div data-cell-index="2" class="cell"></div>
+                <div data-cell-index="3" class="cell"></div>
+                <div data-cell-index="4" class="cell"></div>
+                <div data-cell-index="5" class="cell"></div>
+                <div data-cell-index="6" class="cell"></div>
+                <div data-cell-index="7" class="cell"></div>
+                <div data-cell-index="8" class="cell"></div>
+            </div>
+
+            <button id="game--restart">Restart Game</button>
+        </div>
+    </section>
+    <section id="contact" class="section contact">
+        <h2>✉️ Contact</h2>
+        <p>I'm currently open to new opportunities. Feel free to connect!</p>
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 Anjan Kumar Reddy. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Game Variables (Scoped to the Tic-Tac-Toe section) ---
+            const statusDisplay = document.querySelector('#tic-tac-toe .game--status');
+            const restartButton = document.querySelector('#game--restart');
+            const cells = document.querySelectorAll('#tic-tac-toe .cell');
+            
+            if (!statusDisplay || cells.length === 0 || !restartButton) {
+                 console.error("Tic-Tac-Toe elements not found. Check HTML structure.");
+                 // Stop execution if game elements are missing
+                 return; 
+            }
+
+            let gameActive = true;
+            let currentPlayer = "X";
+            let gameState = ["", "", "", "", "", "", "", "", ""];
+
+            const winningConditions = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8], 
+                [0, 3, 6], [1, 4, 7], [2, 5, 8], 
+                [0, 4, 8], [2, 4, 6]            
+            ];
+
+            const winningMessage = () => `Player <span class="current-player ${currentPlayer}">${currentPlayer}</span> has won!`;
+            const drawMessage = () => `Game ended in a Draw!`;
+            const currentPlayerTurn = () => `Player <span class="current-player ${currentPlayer}">${currentPlayer}</span>'s turn`;
+
+            function handleCellPlayed(clickedCell, clickedCellIndex) {
+                gameState[clickedCellIndex] = currentPlayer;
+                clickedCell.innerHTML = currentPlayer;
+                clickedCell.classList.add(currentPlayer);
+            }
+
+            function handlePlayerChange() {
+                currentPlayer = currentPlayer === "X" ? "O" : "X";
+                statusDisplay.innerHTML = currentPlayerTurn();
+            }
+
+            function handleResultValidation() {
+                let roundWon = false;
+                
+                for (let i = 0; i < winningConditions.length; i++) {
+                    const [a, b, c] = winningConditions[i];
+
+                    if (gameState[a] === '' || gameState[b] === '' || gameState[c] === '') {
+                        continue;
+                    }
+                    
+                    if (gameState[a] === gameState[b] && gameState[b] === gameState[c]) {
+                        roundWon = true;
+                        break;
+                    }
+                }
+
+                if (roundWon) {
+                    statusDisplay.innerHTML = winningMessage();
+                    gameActive = false;
+                    return;
+                }
+
+                let roundDraw = !gameState.includes("");
+                if (roundDraw) {
+                    statusDisplay.innerHTML = drawMessage();
+                    gameActive = false;
+                    return;
+                }
+
+                handlePlayerChange();
+            }
+
+            function handleCellClick(event) {
+                const clickedCell = event.target;
+                const clickedCellIndex = parseInt(clickedCell.getAttribute('data-cell-index'));
+
+                if (gameState[clickedCellIndex] !== "" || !gameActive) {
+                    return;
+                }
+
+                handleCellPlayed(clickedCell, clickedCellIndex);
+                handleResultValidation();
+            }
+
+            function handleRestartGame() {
+                gameActive = true;
+                currentPlayer = "X";
+                gameState = ["", "", "", "", "", "", "", "", ""];
+                
+                statusDisplay.innerHTML = currentPlayerTurn();
+
+                cells.forEach(cell => {
+                    cell.innerHTML = "";
+                    cell.classList.remove('X', 'O');
+                });
+            }
+            
+            // --- Initialization and Event Listeners ---
+            handleRestartGame(); 
+
+            cells.forEach(cell => cell.addEventListener('click', handleCellClick));
+            restartButton.addEventListener('click', handleRestartGame);
+        });
+    </script>
+</body>
+</html>
